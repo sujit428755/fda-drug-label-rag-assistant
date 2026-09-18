@@ -42,7 +42,7 @@ src/retrieve.py         Cosine-similarity search, top-k chunks, similarity
         |                threshold for "no relevant match" fallback
         v
 src/generate.py          Builds a grounded prompt from retrieved chunks,
-        |                calls the Groq API (Llama 3.3 70B), enforces citation + refusal rules
+        |                calls the Groq API (GPT-OSS 120B), enforces citation + refusal rules
         v
 src/app.py (Streamlit)  Chat UI, shows retrieved sources per answer
 src/cli.py              Command-line alternative for quick testing
@@ -104,7 +104,8 @@ and the top of `retrieve.py`.
 
 Generation calls **Groq's** OpenAI-compatible chat completions API
 (`https://api.groq.com/openai/v1/chat/completions`) directly via `requests`
--- no SDK dependency, model set to `llama-3.3-70b-versatile`. Groq runs
+-- no SDK dependency, model set via the `GROQ_MODEL` env var (default
+`openai/gpt-oss-120b`). Groq runs
 open models on its own custom LPU hardware, which gives very low-latency,
 high-throughput inference -- a good demo point alongside the
 grounding/citation behavior (fast token generation, not just "it works").

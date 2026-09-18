@@ -35,7 +35,7 @@ with st.sidebar:
     st.markdown(
         "Retrieval: TF-IDF + cosine similarity over sectioned FDA labels "
         "(sourced from [DailyMed](https://dailymed.nlm.nih.gov), NIH/NLM, public domain).\n\n"
-        "Generation: Groq API (Llama 3.3 70B), instructed to answer only from retrieved excerpts "
+        "Generation: Groq API (GPT-OSS 120B), instructed to answer only from retrieved excerpts "
         "and to flag when something isn't in the provided labels.\n\n"
         "Requires `GROQ_API_KEY` set in your environment to generate answers."
     )

@@ -29,7 +29,10 @@ import requests
 from retrieve import Retriever, RetrievedChunk
 
 GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
-MODEL = "llama-3.3-70b-versatile"
+# Model is env-configurable so provider deprecations are a config change, not a
+# code change. llama-3.3-70b-versatile was decommissioned 2026-08-16; Groq's
+# recommended replacement is openai/gpt-oss-120b (or qwen/qwen3.6-27b).
+MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")
 
 SYSTEM_PROMPT = """You are a clinical drug-information assistant. You answer questions \
 ONLY using the FDA drug label excerpts provided in the user's message under \
